@@ -1,0 +1,152 @@
+const fs=require('fs'),d=require('docx');
+const {Document,Packer,Paragraph,TextRun,Table,TableRow,TableCell,WidthType,ShadingType,AlignmentType,BorderStyle,HeadingLevel,LevelFormat,PageBreak,Footer,PageNumber,VerticalAlign}=d;
+const T='1F5C5C',W=9866,ln={style:BorderStyle.SINGLE,size:4,color:'CFC8BA'},B={top:ln,bottom:ln,left:ln,right:ln};
+const R=(t,o={})=>String(t).split('**').map((x,i)=>new TextRun({text:x,bold:i%2==1||o.bold,italics:o.italics,color:o.color,size:o.size}));
+const P=(t,o={})=>new Paragraph({children:R(t,o),spacing:{after:o.after??120},alignment:o.al,keepNext:o.kn});
+const H=(t,br)=>new Paragraph({heading:HeadingLevel.HEADING_1,pageBreakBefore:!!br,children:[new TextRun(t)]});
+const H2=t=>new Paragraph({heading:HeadingLevel.HEADING_2,children:[new TextRun(t)]});
+const L=(t,ref='b',i=0)=>new Paragraph({numbering:{reference:ref,level:0,instance:i},children:R(t),spacing:{after:70}});
+const cell=(t,w,o={})=>new TableCell({width:{size:w,type:WidthType.DXA},borders:B,verticalAlign:VerticalAlign.CENTER,columnSpan:o.span,shading:o.fill?{type:ShadingType.CLEAR,fill:o.fill,color:'auto'}:undefined,margins:{top:60,bottom:60,left:100,right:100},children:[P(t,{after:0,bold:o.bold,color:o.color,al:o.al,size:o.size})]});
+const table=(ws,head,rows,o={})=>new Table({width:{size:W,type:WidthType.DXA},columnWidths:ws,rows:[...(head?[new TableRow({tableHeader:true,cantSplit:true,children:head.map((h,i)=>cell(h,ws[i],{fill:T,color:'FFFFFF',bold:true,al:o.ctr?.includes(i)?AlignmentType.CENTER:undefined}))})]:[]),...rows.map(r=>new TableRow({cantSplit:true,height:o.h?{value:o.h,rule:'atLeast'}:undefined,children:r.map((c,i)=>cell(c,ws[i],{fill:o.first&&i==0?'F3EEE4':undefined,bold:o.first&&i==0,al:o.ctr?.includes(i)?AlignmentType.CENTER:undefined}))}))]});
+const gap=(n=120)=>new Paragraph({children:[],spacing:{after:n}});
+const kids=[
+new Paragraph({heading:HeadingLevel.TITLE,children:[new TextRun('Behaviour Observation Kit')]}),
+P('Measuring Kirkpatrick Level 3 in a hotel: did people do the job differently after training, and did it last?',{color:'5B6568',after:200}),
+P('A quiz shows what people know. A feedback form shows whether they enjoyed the day. Neither tells a General Manager whether guests are treated better. This kit gives supervisors a simple way to watch six behaviours before training, on day 30 and on day 60. L&D then enters the ratings in the **Behaviour Change Tracker** (Excel), which prepares a one-page report.'),
+P('The example is “Make it right”, a service recovery programme at Azure Cove Resort. The resort is fictional and all results in the workbook are dummy data.'),
+H2('The timeline'),
+table([1700,4966,3200],['When','What happens','Who leads'],[
+['4 weeks before','Agree the business result, the six behaviours and the target with the Head of Department.','L&D and HOD'],
+['2 weeks before','Brief the observers. Rate the same three role plays together and compare scores.','L&D'],
+['1 week before','First observation. This is the “before” result, so do not skip it.','Supervisors'],
+['Day 0','Training. Tell people they will be observed, how and why.','L&D'],
+['Days 1 to 29','Supervisors remind, coach and praise. See the support plan on page 5.','Supervisors'],
+['Day 30','Second observation, self-check and barrier conversation.','Supervisors and L&D'],
+['Day 60','Third observation. Report to the GM within one week.','L&D']],{first:true}),
+gap(),
+H2('Who does what'),
+L('**Head of Department** owns the result and removes barriers such as missing tools or unclear authority.'),
+L('**Supervisor** observes for 15 to 20 minutes per person, gives feedback on the same shift, and keeps the habit alive.'),
+L('**L&D** designs the form, checks that observers rate the same way, analyses the data and reports it.'),
+L('**Employee** knows the six behaviours in advance. Nothing on the form is a surprise.'),
+
+H('Choose behaviours you can see',1),
+P('Most Level 3 projects fail here. If two people watch the same moment and give different ratings, the behaviour is too vague. Write each one so that a camera could record it.'),
+table([3000,3433,3433],['Too vague','Observable','Why it works'],[
+['Shows empathy','Apologises once and repeats the problem in own words','You can hear it'],
+['Is proactive','Tells the guest who will act and by what time','It happens or it does not'],
+['Takes ownership','Returns to confirm the guest is happy','There is a clear action and moment'],
+['Follows procedure','Writes the case in the log before the shift ends','There is a record to check']]),
+gap(),
+H2('Three tests before you print the form'),
+L('**Important:** if everyone did this, would the business result move?','n',1),
+L('**Visible:** can a supervisor see or hear it in one shift?','n',1),
+L('**In their control:** can the employee do it without another person, tool or approval? If not, fix that first.','n',1),
+H2('The six behaviours in the example'),
+table([3000,6866],['Behaviour','What the observer sees at standard (rating 3)'],[
+['1. Listens fully','Lets the guest finish. Keeps eye contact. Makes no excuses.'],
+['2. Apologises','Says sorry once, sincerely, and repeats the problem in own words.'],
+['3. Offers a solution','Acts within the authority limit, or brings a supervisor within two minutes.'],
+['4. Explains next steps','Tells the guest who will act and by what time.'],
+['5. Checks back','Returns or calls to confirm the guest is happy.'],
+['6. Records the case','Writes it in the log with time, action and result.']],{first:true}),
+gap(60),
+P('Set the authority limit before training, for example what an employee may offer without asking. Without it, behaviour 3 cannot improve.'),
+
+H('Observation form',1),
+table([1500,3433,1500,3433],null,[['Employee code','','Department',''],['Date and shift','','Observer (role)','']],{h:440}),
+gap(80),
+table([1500,8366],null,[['Round','☐ Before training     ☐ Day 30     ☐ Day 60'],['Setting','☐ Real guest     ☐ Role play (use only if no real case is seen)']],{first:true}),
+gap(80),
+P('Circle one rating per line. Choose N if there was no chance to see it. Do not guess.',{kn:true}),
+table([3500,2100,4266],['Behaviour','Rating','What I saw or heard (facts only)'],
+['1. Listens fully before replying','2. Apologises and names the problem','3. Offers a solution or gets help fast','4. Says what happens next and when','5. Checks back with the guest','6. Records the case before the shift ends'].map(x=>[x,'1    2    3    4    N','']),{h:760,ctr:[1]}),
+gap(80),
+table([1233,1233,1850,1850,1850,1850],null,[['**Scale**','**1** Not done','**2** With help or only in part','**3** At standard, done alone','**4** Role model for others','**N** Not seen']]),
+gap(80),
+table([3500,6366],null,[['One thing done well',''],['One thing to practise next',''],['What gets in the way? (day 30 and day 60)','']],{first:true,h:640}),
+gap(60),
+P('Feedback given on the same shift:  ☐ Yes  ☐ No          Next follow-up date: ____________________',{after:0}),
+
+H('Supervisor guide',1),
+H2('Before you observe'),
+L('Read the six behaviours. Know what a 3 looks like for each one.'),
+L('Pick a time when guest problems are likely, such as breakfast, check-in or check-out.'),
+L('Tell the employee you will observe this week. You do not need to give the exact hour.'),
+H2('While you observe'),
+L('Stand where you can hear but not disturb. Step in only if the guest needs you.'),
+L('Write what happened, not what you think of the person. “Did not say when the room would be ready” is a fact. “Careless” is not.'),
+L('Rate straight after the moment, before you talk to anyone.'),
+H2('Four common rating mistakes'),
+table([2600,3633,3633],['Mistake','What it sounds like','What to do'],[
+['Halo effect','“She is one of my best, so all 4s.”','Rate each line on its own evidence'],
+['Being kind','“He tried hard. I will give a 3.”','Rate the action. Put the effort in your feedback'],
+['Everyone in the middle','“2 or 3 is safe.”','Use 1 and 4 when the facts support them'],
+['Last event only','“He was great just now.”','Look at the whole observation']],{first:true}),
+gap(),
+H2('The five-minute feedback talk'),
+P('Hold it on the same shift, in private.',{kn:true}),
+L('**Ask:** “How do you think that went with the guest in 412?”','n',2),
+L('**Say what worked:** “You let her finish before you answered. She calmed down.”','n',2),
+L('**Name one gap:** “You did not tell her when the technician would come.”','n',2),
+L('**Practise:** “Try that sentence with me now.”','n',2),
+L('**Agree:** “Use it today. I will ask you about it before you go home.”','n',2),
+
+H('Keep the habit alive: days 1 to 60',1),
+P('Behaviour usually fades when nobody asks about it. These small actions cost almost nothing, and they belong to the supervisor, not to L&D.'),
+table([1700,4966,3200],['When','Supervisor action','Time needed'],[
+['Days 1 to 7','Ask in each briefing: “Who solved a guest problem yesterday? What did you say?”','2 minutes a day'],
+['Days 8 to 14','Watch each person once and give feedback.','5 minutes each'],
+['Days 15 to 29','Thank one person by name in front of the team for a specific behaviour.','1 minute, twice a week'],
+['Day 30','Observe with the form. Hold the barrier conversation.','20 minutes each'],
+['Days 31 to 59','Focus every briefing question on the weakest behaviour only.','2 minutes a day'],
+['Day 60','Observe with the form. Share the team result with the team.','20 minutes each']],{first:true}),
+gap(),
+H2('The barrier conversation'),
+P('Use it with anyone rated 1 or 2 on day 30. Ask openly: “What gets in the way of doing this every time?” Then match the answer to an action.',{kn:true}),
+table([3300,3966,2600],['What you hear','What usually helps','Who acts'],[
+['I did not know how','Short practice with feedback','Supervisor or L&D'],
+['I forget','A cue in the shift handover or briefing','Supervisor'],
+['There is no time or not enough staff','Change who does it at peak hours','HOD'],
+['The tool or form is not here','Move, simplify or replace it','HOD'],
+['Nobody asks about it','Supervisor asks every day for 30 days','Supervisor'],
+['I am not sure I am allowed','Write down the authority limit','HOD and GM']],{first:true}),
+gap(60),
+P('Only the first answer is a training problem. Record all answers in the Barriers sheet, without names.'),
+
+H('Employee self-check (day 30)',1),
+P('This is not a test. Your answers help us make the job easier. Please do not write your name.'),
+table([4666,1250,1200,1450,1300],['In the last two weeks, when a guest had a problem, I…','Always','Often','Sometimes','Not yet'],
+['listened until the guest finished','apologised and repeated the problem','offered a solution or found help within two minutes','told the guest what would happen and when','checked back with the guest','recorded the case before my shift ended'].map(x=>[x,'☐','☐','☐','☐']),{h:480,ctr:[1,2,3,4]}),
+gap(),
+table([W],null,[['**Which of these is hardest for you, and why?**'],[''],['**What would help you most?**   ☐ Practice   ☐ A reminder   ☐ More time   ☐ A tool or form   ☐ Clear authority   ☐ Support from my supervisor'],['**Tell us about one guest problem you solved well.**'],['']],{h:800}),
+gap(60),
+P('L&D note: compare these answers with the observations. If people say “Always” but observers rate 2, the standard is not clear yet.',{italics:true,color:'5B6568'}),
+
+H('Read the results and decide',1),
+P('The tracker counts the share of ratings at standard, which means 3 or 4. It compares the same people each time and leaves out anyone who missed a round.'),
+table([4466,5400],['What you see on day 60','What to do'],[
+['Behaviour is at target and holding','Extend the programme to the next group'],
+['Behaviour improved but some lines are weak','Continue. Fix the barriers before you add more sessions'],
+['Behaviour rose by day 30, then dropped','Do not retrain. Supervisor follow-up is missing'],
+['Little or no change','Stop. Check whether training was the right answer at all'],
+['Behaviour changed but the business result did not','Check that you chose the behaviours that matter to the guest'],
+['The comparison group improved as much','Something else caused the change. Say so']],{first:true}),
+gap(),
+H2('Report it honestly'),
+L('Show the number of people next to every percentage. In a group of 10, one person is 10 points.'),
+L('Say “linked to”, not “caused by”. New supervisors, season and staffing also affect results.'),
+L('Show what did not work. A report with one weak result is more believable than a perfect one.'),
+L('End with a decision and what you need from leaders, not with a list of activities.'),
+H2('Protect people'),
+L('Use codes on the forms. Keep the list that links codes to names with HR, away from the ratings.'),
+L('Do not use the forms for discipline or pay. Tell employees this before the first observation, and keep the promise.'),
+L('Do not record audio or video of guests or employees. Written notes are enough.'),
+gap(60),
+P('Created by Kris Nguyen. Written from scratch; it contains no employer material. The four levels of evaluation (reaction, learning, behaviour, results) were created by Donald Kirkpatrick.',{italics:true,color:'5B6568',after:0}),
+];
+const hs=(s,b,a)=>({run:{font:'Arial',size:s,bold:true,color:T},paragraph:{spacing:{before:b,after:a},keepNext:true}});
+const doc=new Document({creator:'Kris Nguyen',title:'Behaviour Observation Kit',styles:{default:{document:{run:{font:'Arial',size:21,color:'1F2A2E'}},title:hs(44,0,80),heading1:hs(32,0,140),heading2:hs(24,200,100)}},
+numbering:{config:[{reference:'b',levels:[{level:0,format:LevelFormat.BULLET,text:'•',alignment:AlignmentType.LEFT,style:{paragraph:{indent:{left:400,hanging:260}}}}]},{reference:'n',levels:[{level:0,format:LevelFormat.DECIMAL,text:'%1.',alignment:AlignmentType.LEFT,style:{paragraph:{indent:{left:460,hanging:360}}}}]}]},
+sections:[{properties:{page:{size:{width:11906,height:16838},margin:{top:1020,bottom:1020,left:1020,right:1020}}},footers:{default:new Footer({children:[new Paragraph({children:[new TextRun({text:'Behaviour Observation Kit  |  Fictional example  |  Page ',size:16,color:'5B6568'}),new TextRun({children:[PageNumber.CURRENT],size:16,color:'5B6568'})]})]})},children:kids}]});
+Packer.toBuffer(doc).then(b=>fs.writeFileSync(__dirname+'/../2-kirkpatrick-l3/Behaviour_Observation_Kit.docx',b));

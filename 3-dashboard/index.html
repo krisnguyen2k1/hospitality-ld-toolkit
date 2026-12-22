@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L&D Dashboard: Azure Cove Resort (fictional)</title>
+<meta name="description" content="A hotel training dashboard for leaders: legal training, learning hours, cost and early leavers. Dummy data.">
+<style>
+:root{color-scheme:light;--page:#f6f4ef;--card:#fff;--ink:#191919;--ink2:#5c5c5c;--line:#e4e1da;--grid:#ececec;--s1:#257de0;--s2:#f47230;--o1:#84b9f3;--o2:#338ced;--o3:#1757ac;--good:#0aac23;--warn:#fbb315;--crit:#dc3c3d;--brand:#1f5c5c}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--page:#101010;--card:#191919;--ink:#efefef;--ink2:#a8a8a8;--line:#333;--grid:#2b2b2b;--s1:#338ced;--s2:#e76624;--o1:#1757ac;--o2:#338ced;--o3:#9dc8f7;--brand:#7fc4bd}}
+:root[data-theme=dark]{color-scheme:dark;--page:#101010;--card:#191919;--ink:#efefef;--ink2:#a8a8a8;--line:#333;--grid:#2b2b2b;--s1:#338ced;--s2:#e76624;--o1:#1757ac;--o2:#338ced;--o3:#9dc8f7;--brand:#7fc4bd}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:28px 20px 48px}
+h1{font-size:26px;line-height:1.2;margin:0 0 4px;color:var(--brand);text-wrap:balance}h2{font-size:16px;margin:0;line-height:1.35}h3{font-size:18px;margin:32px 0 10px;color:var(--brand)}
+p{margin:0}.sub{color:var(--ink2);font-size:14px}.dummy{display:inline-block;margin-top:10px;padding:3px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);font-size:13px}
+.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:20px 0 16px}.filters label{font-size:13px;color:var(--ink2);display:grid;gap:4px}
+select,button,.file{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:40px;cursor:pointer}
+:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;min-width:0}
+.head{font-size:18px;line-height:1.45;margin-bottom:12px;max-width:78ch;text-wrap:pretty}
+ul.att{list-style:none;margin:0;padding:0;display:grid;gap:10px}.att li{display:grid;grid-template-columns:20px 1fr;gap:10px;align-items:start}.att svg{margin-top:2px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:14px 0}.kpi .l{font-size:14px;color:var(--ink2)}.kpi .v{font-size:32px;font-weight:600;line-height:1.25;margin:2px 0}.kpi .n{font-size:13px;color:var(--ink2)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.chart{margin-top:10px;position:relative}.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink2);margin-top:8px}.legend span{display:inline-flex;align-items:center;gap:6px}
+svg text{fill:var(--ink2);font-size:12px}svg text.val{fill:var(--ink);font-weight:600}svg text.cat{fill:var(--ink);font-size:13px}
+.hit{fill:transparent;cursor:default}.hit:focus{outline:none}g.m:hover .bar,g.m:focus-within .bar{filter:brightness(1.12)}.hit:focus-visible{stroke:var(--s1);stroke-width:2}
+#tip{position:fixed;z-index:9;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:13px;box-shadow:0 4px 16px #0002;max-width:260px;display:none}#tip b{font-size:14px}#tip .t{color:var(--ink2);margin-bottom:4px}#tip div.r{display:flex;gap:8px;align-items:center}#tip i{width:12px;height:3px;border-radius:2px;flex:none}
+details{margin-top:14px}summary{cursor:pointer;font-weight:600;padding:4px 0}.scroll{overflow-x:auto;margin-top:10px}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th{color:var(--ink2);font-weight:600;font-size:13px}th:first-child,td:first-child{text-align:left}
+.own{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.file input{position:absolute;opacity:0;width:1px;height:1px}.file:focus-within{outline:2px solid var(--s1);outline-offset:2px}#msg{font-size:14px;margin-top:6px}
+.empty{color:var(--ink2);padding:28px 0}footer{margin-top:32px;font-size:13px;color:var(--ink2);max-width:90ch}a{color:inherit}
+@media(max-width:860px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){main{padding:20px 14px 40px}.card{padding:14px}.kpi .v{font-size:26px}.filters label,.filters select{width:100%}}
+@media print{.filters,.own,#tip{display:none}body{background:#fff}.card{break-inside:avoid}}
+</style></head><body><main>
+<header><h1>Learning and Development Dashboard</h1><p class="sub" id="sub"></p><span class="dummy" id="dummy">Fictional resort. All figures are dummy data.</span></header>
+<div class="filters"><label>Period<select id="per"></select></label><label>Department<select id="dep"></select></label></div>
+<section class="card" aria-live="polite"><p class="head" id="headline"></p><ul class="att" id="att"></ul></section>
+<section class="kpis" id="kpis" aria-label="Key numbers"></section>
+<section class="grid">
+<article class="card"><h2>Learning hours by month</h2><p class="sub">Actual against plan</p><div class="chart" id="c1"></div></article>
+<article class="card"><h2>Training spend, added up month by month</h2><p class="sub">Million VND, without contingency</p><div class="chart" id="c2"></div></article>
+<article class="card"><h2>Legal training up to date</h2><p class="sub" id="s3"></p><div class="chart" id="c3"></div></article>
+<article class="card"><h2>New hires who left within 90 days</h2><p class="sub" id="s4"></p><div class="chart" id="c4"></div></article>
+</section>
+<section id="l3"><h3>Did behaviour change? One programme in detail</h3>
+<article class="card"><h2>“Make it right” service recovery: share of ratings at standard</h2><p class="sub">23 people observed before training, on day 30 and on day 60. This programme moved from months 3 and 4 to month 6, which explains the later hours and spend. Not affected by the filters above.</p><div class="chart" id="c5"></div></article></section>
+<details class="card"><summary>Show the numbers as a table</summary><div class="scroll"><table id="tb1"></table></div><div class="scroll"><table id="tb2"></table></div></details>
+<h3>Use it with your own data</h3><div class="card"><p>Download the CSV, replace the rows and load it here. The file stays in your browser and is not uploaded. Use department totals only, never names.</p>
+<div class="own"><button id="dl">Download the CSV</button><label class="file">Load my CSV<input type="file" id="up" accept=".csv,text/csv"></label><button id="rs" hidden>Back to the example</button></div><p id="msg" role="status"></p></div>
+<footer><p>How to read it: legal training is a position at the end of the period. Early leavers are counted by the month people joined, and only when 90 days have passed. Hours and cost per employee use the average headcount of the period. Created by Kris Nguyen. Written from scratch; it contains no employer material.</p></footer>
+</main><div id="tip" role="presentation"></div>
+<script type="text/csv" id="csv">
+month,department,headcount,plan_hours,actual_hours,plan_cost_vnd,actual_cost_vnd,mandatory_required,mandatory_done,new_hires,left_within_90_days
+1,Front Office,8,32,30,1642000,1620000,8,3,8,1
+1,Housekeeping,14,56,41,2873000,2924000,14,3,14,4
+1,Food and Beverage,15,60,57,3078000,3307000,30,8,15,3
+1,Kitchen,12,46,39,2360000,2320000,24,7,12,2
+1,Spa,3,12,12,616000,601000,3,1,3,0
+1,Engineering,4,14,13,718000,720000,4,2,4,0
+1,Security,4,14,14,718000,719000,4,2,4,1
+2,Front Office,16,156,148,3975000,3960000,16,11,9,1
+2,Housekeeping,28,273,205,6957000,6924000,28,13,16,4
+2,Food and Beverage,30,372,341,13461000,13933000,60,30,17,3
+2,Kitchen,23,244,219,9096000,9296000,46,25,12,1
+2,Spa,6,58,59,1491000,1504000,6,4,3,1
+2,Engineering,7,68,63,1739000,1792000,7,5,3,1
+2,Security,7,68,63,1739000,1754000,7,6,4,0
+3,Front Office,25,298,238,12750000,6499000,25,22,10,1
+3,Housekeeping,44,521,329,22312000,11885000,44,29,20,6
+3,Food and Beverage,47,625,479,29590000,18248000,94,68,20,4
+3,Kitchen,36,357,308,12157000,12587000,72,56,15,3
+3,Spa,9,112,90,4781000,2466000,9,8,4,0
+3,Engineering,11,112,83,5125000,2487000,11,10,5,0
+3,Security,11,130,100,5578000,2962000,11,11,4,1
+4,Front Office,30,317,252,13252000,7082000,30,29,6,1
+4,Housekeeping,53,587,390,27825000,17109000,53,46,14,2
+4,Food and Beverage,57,701,576,36324000,25664000,114,106,13,1
+4,Kitchen,44,377,330,12691000,12929000,88,84,10,1
+4,Spa,11,119,99,4970000,2689000,11,11,2,0
+4,Engineering,13,112,83,5125000,2504000,13,13,2,0
+4,Security,13,139,108,5798000,3115000,13,13,3,0
+5,Front Office,32,100,121,2691000,3128000,32,31,3,0
+5,Housekeeping,56,208,218,9342000,10259000,56,49,7,2
+5,Food and Beverage,60,215,245,10513000,11205000,120,113,6,1
+5,Kitchen,46,96,118,2455000,2966000,92,88,4,0
+5,Spa,12,38,44,1009000,1125000,12,12,1,0
+5,Engineering,14,17,24,504000,586000,14,14,1,0
+5,Security,14,44,49,1177000,1261000,14,14,1,0
+6,Front Office,32,106,208,3741000,16446000,32,31,1,0
+6,Housekeeping,56,133,276,7529000,31820000,56,49,3,0
+6,Food and Beverage,60,238,416,12806000,37944000,120,114,2,0
+6,Kitchen,46,35,39,966000,1068000,92,87,1,0
+6,Spa,12,40,77,1403000,6259000,12,12,0,0
+6,Engineering,14,17,55,504000,5844000,14,14,0,0
+6,Security,14,25,65,724000,6253000,14,14,0,0
+7,Front Office,32,86,89,3238000,3359000,32,32,0,
+7,Housekeeping,55,99,79,6649000,7075000,55,49,0,
+7,Food and Beverage,60,202,185,11863000,12100000,120,115,0,
+7,Kitchen,46,14,13,432000,443000,92,88,0,
+7,Spa,12,32,31,1214000,1307000,12,12,0,
+7,Engineering,14,17,14,504000,502000,14,14,0,
+7,Security,14,17,15,504000,542000,14,14,0,
+8,Front Office,32,0,8,0,90000,32,32,1,
+8,Housekeeping,56,0,16,0,180000,56,50,2,
+8,Food and Beverage,60,0,8,0,90000,120,115,1,
+8,Kitchen,46,0,8,0,90000,92,89,1,
+8,Spa,12,0,0,0,0,12,12,0,
+8,Engineering,14,0,0,0,0,14,14,0,
+8,Security,14,0,0,0,0,14,14,0,
+9,Front Office,32,0,0,0,0,32,32,0,
+9,Housekeeping,56,0,8,0,90000,56,51,1,
+9,Food and Beverage,60,0,8,0,90000,120,116,1,
+9,Kitchen,46,0,0,0,0,92,89,0,
+9,Spa,12,0,0,0,0,12,12,0,
+9,Engineering,14,0,0,0,0,14,14,0,
+9,Security,14,0,0,0,0,14,14,0,
+10,Front Office,,0,,0,,,,,
+10,Housekeeping,,0,,0,,,,,
+10,Food and Beverage,,0,,0,,,,,
+10,Kitchen,,0,,0,,,,,
+10,Spa,,0,,0,,,,,
+10,Engineering,,0,,0,,,,,
+10,Security,,0,,0,,,,,
+11,Front Office,,0,,0,,,,,
+11,Housekeeping,,0,,0,,,,,
+11,Food and Beverage,,0,,0,,,,,
+11,Kitchen,,0,,0,,,,,
+11,Spa,,0,,0,,,,,
+11,Engineering,,0,,0,,,,,
+11,Security,,0,,0,,,,,
+12,Front Office,,0,,0,,,,,
+12,Housekeeping,,0,,0,,,,,
+12,Food and Beverage,,0,,0,,,,,
+12,Kitchen,,0,,0,,,,,
+12,Spa,,0,,0,,,,,
+12,Engineering,,0,,0,,,,,
+12,Security,,0,,0,,,,,
+</script>
+<script>
+'use strict';
+// ---- Settings you may change (openingMonth: 0 = no opening line) -------------------------------------------------
+const CFG={property:'Azure Cove Resort',openingMonth:5,legalTarget:1,legalAlert:.95,leaverTarget:.15,hoursAlert:.9,spendAlert:1.05};
+const L3=[['Listens fully before replying',.48,1,1],['Apologises and names the problem',.35,.74,.96],['Offers a solution or gets help fast',.35,.70,.91],['Says what happens next and when',.13,.57,.74],['Checks back with the guest',.05,.65,.32],['Records the case before the shift ends',.17,.39,.52]],L3T=.8;
+// ------------------------------------------------------------------------------
+const COLS=['month','department','headcount','plan_hours','actual_hours','plan_cost_vnd','actual_cost_vnd','mandatory_required','mandatory_done','new_hires','left_within_90_days'];
+const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg';
+const pct=v=>v==null?'–':Math.round(v*100)+'%',num=(v,d=0)=>v==null?'–':v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}),mil=(v,d=1)=>v==null?'–':num(v/1e6,d)+'M';
+const sum=(a,k)=>a.reduce((s,r)=>s+(r[k]||0),0),div=(a,b)=>b?a/b:null;
+let DATA=[],LAST=0,DEPTS=[];
+function parse(t){
+  const ls=t.replace(/^\ufeff/,'').trim().split(/\r?\n/).filter(x=>x.trim());
+  const cells=l=>(l.match(/("([^"]|"")*"|[^,]*)(,|$)/g)||[]).map(c=>c.replace(/,$/,'').trim().replace(/^"|"$/g,'').replace(/""/g,'"'));
+  if(!ls.length)throw Error('The file is empty.');
+  const h=cells(ls[0]).map(x=>x.toLowerCase()),miss=COLS.filter(c=>!h.includes(c));if(miss.length)throw Error('Missing column: '+miss.join(', ')+'. Keep the same first row as the example.');
+  const out=ls.slice(1).map((l,i)=>{const c=cells(l),r={};COLS.forEach(k=>{const v=c[h.indexOf(k)]??'';if(k=='department')r[k]=v;else if(v==='')r[k]=null;else{r[k]=Number(v);if(!isFinite(r[k])||r[k]<0)throw Error(`Row ${i+2}: "${v}" in ${k} is not a valid number.`)}});
+    if(!r.department||!Number.isInteger(r.month)||r.month<1||r.month>12)throw Error(`Row ${i+2}: check the month (1 to 12) and the department.`);return r});
+  if(!out.some(r=>r.headcount!=null))throw Error('No rows with a headcount were found.');return out}
+function load(t){const d=parse(t);DATA=d;LAST=Math.max(...d.filter(r=>r.headcount!=null).map(r=>r.month));DEPTS=[...new Set(d.map(r=>r.department))];
+  const op=(v,t)=>{const o=document.createElement('option');o.value=v;o.textContent=t;return o},O=CFG.openingMonth;
+  const p=[op(`1-${LAST}`,`All to date (months 1 to ${LAST})`)];if(O>1)p.push(op(`1-${Math.min(O-1,LAST)}`,`Before opening (months 1 to ${Math.min(O-1,LAST)})`));if(O&&LAST>=O)p.push(op(`${O}-${LAST}`,`Since opening (months ${O} to ${LAST})`));if(LAST>3)p.push(op(`${LAST-2}-${LAST}`,`Last 3 months (${LAST-2} to ${LAST})`));
+  $('per').replaceChildren(...p);$('dep').replaceChildren(op('','All departments'),...DEPTS.map(x=>op(x,x)));draw()}
+function calc(rows,a,b){const act=rows.filter(r=>r.month>=a&&r.month<=b&&r.headcount!=null),end=act.filter(r=>r.month==b),n=b-a+1,hc=sum(act,'headcount')/n,co=act.filter(r=>r.left_within_90_days!=null&&r.new_hires!=null);
+  const o={hc,hcEnd:sum(end,'headcount'),ph:sum(act,'plan_hours'),ah:sum(act,'actual_hours'),pc:sum(act,'plan_cost_vnd'),ac:sum(act,'actual_cost_vnd'),req:sum(end,'mandatory_required'),done:sum(end,'mandatory_done'),nh:sum(co,'new_hires'),lv:sum(co,'left_within_90_days')};
+  return Object.assign(o,{legal:div(o.done,o.req),hpe:div(o.ah,hc),phpe:div(o.ph,hc),cpe:div(o.ac,hc),pcpe:div(o.pc,hc),early:div(o.lv,o.nh)})}
+// ---- drawing helpers
+function el(n,a={},t){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;return e}
+function svg(box,w,h,label){const s=el('svg',{viewBox:`0 0 ${w} ${h}`,role:'group','aria-label':label});box.replaceChildren(s);return s}
+function tip(node,title,rows){const show=(x,y)=>{const t=$('tip');t.replaceChildren();const d=document.createElement('div');d.className='t';d.textContent=title;t.append(d);
+    rows.forEach(([v,l,c])=>{const r=document.createElement('div');r.className='r';if(c){const i=document.createElement('i');i.style.background=c;r.append(i)}const b=document.createElement('b');b.textContent=v;const s=document.createElement('span');s.textContent=l;r.append(b,s);t.append(r)});
+    t.style.display='block';const w=t.offsetWidth,h=t.offsetHeight;t.style.left=Math.max(8,Math.min(innerWidth-w-8,x+14))+'px';t.style.top=(y+h+20>innerHeight?y-h-12:y+14)+'px'};
+  const hide=()=>$('tip').style.display='none';node.addEventListener('pointermove',e=>show(e.clientX,e.clientY));node.addEventListener('pointerleave',hide);node.addEventListener('blur',hide);
+  node.addEventListener('focus',()=>{const r=node.getBoundingClientRect();show(r.left+r.width/2,r.top+Math.min(r.height/2,60))});node.setAttribute('tabindex','0');node.setAttribute('role','img');node.setAttribute('aria-label',title+': '+rows.map(r=>r[0]+' '+r[1]).join(', '))}
+function nice(m,n=4){if(!(m>0))return[1,1];const r=m/n,p=10**Math.floor(Math.log10(r)),s=[1,2,2.5,5,10].map(x=>x*p).find(x=>x>=r);return[Math.ceil(m/s-1e-9)*s,s]}
+function legend(box,items){const d=document.createElement('div');d.className='legend';items.forEach(([t,c,k])=>{const s=document.createElement('span'),i=el('svg',{width:16,height:10,'aria-hidden':'true'});i.style.cssText='width:16px;height:10px;flex:none';
+    i.append(k=='line'?el('line',{x1:0,x2:16,y1:5,y2:5,stroke:c,'stroke-width':2}):k=='dash'?el('line',{x1:0,x2:16,y1:5,y2:5,stroke:c,'stroke-width':1.5,'stroke-dasharray':'6 4'}):k=='dot'?el('circle',{cx:8,cy:5,r:4.5,fill:c}):el('rect',{x:2,y:0,width:12,height:10,rx:2,fill:c}));s.append(i,document.createTextNode(t));d.append(s)});box.append(d)}
+const W=()=>innerWidth<520?360:540;
+const topBar=(x,y,w,h)=>{const r=Math.min(4,h,w/2);return`M${x},${y+h}V${y+r}Q${x},${y} ${x+r},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h}Z`},endBar=(x,y,w,h)=>{const r=Math.min(4,w,h/2);return`M${x},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h-r}Q${x+w},${y+h} ${x+w-r},${y+h}H${x}Z`};
+function frame(s,w,h,m,max,step,fmt){for(let v=0;v<=max+1e-9;v+=step){const y=h-m.b-(h-m.t-m.b)*v/max;s.append(el('line',{x1:m.l,x2:w-m.r,y1:y,y2:y,stroke:v?'var(--grid)':'var(--ink2)'}),el('text',{x:m.l-8,y:y+4,'text-anchor':'end'},fmt(v)))}}
+function months(rows,a,b){const o=[];for(let m=a;m<=b;m++){const r=rows.filter(x=>x.month==m);o.push({m,ph:sum(r,'plan_hours'),ah:sum(r,'actual_hours'),pc:sum(r,'plan_cost_vnd'),ac:sum(r,'actual_cost_vnd')})}return o}
+function openMark(s,x,m,h,right){s.append(el('line',{x1:x,x2:x,y1:m.t-14,y2:h-m.b,stroke:'var(--ink2)'}),el('text',{x:x+(right?-6:6),y:m.t-5,'text-anchor':right?'end':'start'},'Resort opens'))}
+function hours(rows,a,b){const w=W(),h=250,m={l:46,r:10,t:26,b:28},d=months(rows,a,b),[mx,st]=nice(Math.max(...d.map(x=>Math.max(x.ph,x.ah)))),s=svg($('c1'),w,h,'Learning hours by month, actual and plan'),bw=(w-m.l-m.r)/d.length,y=v=>h-m.b-(h-m.t-m.b)*v/mx,c=Math.min(18,(bw-12)/2);
+  frame(s,w,h,m,mx,st,v=>num(v));if(CFG.openingMonth>a&&CFG.openingMonth<=b)openMark(s,m.l+bw*(CFG.openingMonth-a),m,h);
+  d.forEach((x,i)=>{const cx=m.l+bw*(i+.5),g=el('g',{class:'m'});[[x.ah,cx-c-1,'var(--s1)'],[x.ph,cx+1,'var(--s2)']].forEach(([v,X,f])=>{if(v>0)g.append(el('path',{class:'bar',d:topBar(X,y(v),c,h-m.b-y(v)),fill:f}))});
+    const r=el('rect',{class:'hit',x:cx-bw/2,y:m.t,width:bw,height:h-m.t-m.b});tip(r,'Month '+x.m,[[num(x.ah),'hours, actual','var(--s1)'],[num(x.ph),'hours, plan','var(--s2)']]);g.append(r);s.append(g,el('text',{x:cx,y:h-8,'text-anchor':'middle'},'M'+x.m))});
+  legend($('c1'),[['Actual','var(--s1)'],['Plan','var(--s2)']])}
+function spend(rows,a,b){let p=0,q=0;const d=months(rows,a,b).map(x=>({m:x.m,p:p+=x.pc,q:q+=x.ac})),w=W(),h=250,m={l:46,r:14,t:26,b:28},[mx,st]=nice(Math.max(p,q)/1e6),s=svg($('c2'),w,h,'Training spend added up, actual and plan'),n=d.length,X=i=>m.l+14+(w-m.l-m.r-28)*(n>1?i/(n-1):.5),y=v=>h-m.b-(h-m.t-m.b)*v/1e6/mx;
+  frame(s,w,h,m,mx,st,v=>num(v,st<1?1:0));if(CFG.openingMonth>a&&CFG.openingMonth<=b)openMark(s,(X(CFG.openingMonth-a)+X(CFG.openingMonth-a-1))/2,m,h);
+  [['p','var(--s2)'],['q','var(--s1)']].forEach(([k,c])=>{s.append(el('path',{d:d.map((x,i)=>(i?'L':'M')+X(i)+','+y(x[k])).join(''),fill:'none',stroke:c,'stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'}),el('circle',{cx:X(n-1),cy:y(d[n-1][k]),r:4.5,fill:c,stroke:'var(--card)','stroke-width':2}))});
+  const hl=el('line',{y1:m.t,y2:h-m.b,stroke:'var(--ink2)',visibility:'hidden'});s.append(hl);const bw=n>1?X(1)-X(0):w-m.l;
+  d.forEach((x,i)=>{s.append(el('text',{x:X(i),y:h-8,'text-anchor':'middle'},'M'+x.m));const r=el('rect',{class:'hit',x:X(i)-bw/2,y:m.t,width:bw,height:h-m.t-m.b});const on=()=>{hl.setAttribute('x1',X(i));hl.setAttribute('x2',X(i));hl.setAttribute('visibility','visible')},off=()=>hl.setAttribute('visibility','hidden');r.addEventListener('pointerenter',on);r.addEventListener('focus',on);r.addEventListener('pointerleave',off);r.addEventListener('blur',off);tip(r,`Month ${a} to ${x.m}`,[[mil(x.q),'VND, actual','var(--s1)'],[mil(x.p),'VND, plan','var(--s2)']]);s.append(r)});
+  legend($('c2'),[['Actual','var(--s1)','line'],['Plan','var(--s2)','line']])}
+function bars(id,items,max,target,tname,label,none){const box=$(id),w=W(),lw=w<400?118:140,rh=32,t=22,h=t+items.length*rh+6,s=svg(box,w,h,label),x0=lw,x1=w-46,X=v=>x0+(x1-x0)*v/max;
+  items.forEach((it,i)=>{const y=t+i*rh+8,g=el('g',{class:'m'});s.append(el('text',{class:'cat',x:x0-10,y:y+13,'text-anchor':'end'},it.n));if(it.v==null)g.append(el('text',{x:x0+6,y:y+13},none));else{if(it.v>0)g.append(el('path',{class:'bar',d:endBar(x0,y,Math.max(2,X(it.v)-x0),17),fill:'var(--s1)'}));}
+    const r=el('rect',{class:'hit',x:0,y:y-7,width:w,height:rh});tip(r,it.n,it.tip);g.append(r);s.append(g);if(it.v!=null)it.lab=[X(it.v),y+13,pct(it.v)]});
+  s.append(el('line',{x1:x0,x2:x0,y1:t,y2:h-4,stroke:'var(--ink2)'}));const tx=X(target),near=tx>w-90;s.append(el('line',{x1:tx,x2:tx,y1:t-2,y2:h-4,stroke:'var(--ink2)','stroke-width':1.5,'stroke-dasharray':'6 4'}),el('text',{x:tx,y:t-8,'text-anchor':near?'end':'middle'},`${tname} ${pct(target)}`));
+  items.forEach(it=>{if(it.lab){const[x,y,v]=it.lab,over=x+6<tx&&x+42>tx;s.append(el('text',{class:'val',x:over?tx+7:x+7,y},v))}})}
+function l3(){const w=innerWidth<620?360:1060,nar=w<400,lw=nar?0:270,rh=nar?50:36,t=24,h=t+L3.length*rh+26,s=svg($('c5'),w,h,'Share of ratings at standard by behaviour'),x0=nar?10:lw+10,x1=w-(nar?58:110),X=v=>x0+(x1-x0)*v;
+  [0,.25,.5,.75,1].forEach(v=>s.append(el('line',{x1:X(v),x2:X(v),y1:t,y2:h-24,stroke:'var(--grid)'}),el('text',{x:X(v),y:h-6,'text-anchor':'middle'},pct(v))));
+  s.append(el('line',{x1:X(L3T),x2:X(L3T),y1:t-2,y2:h-24,stroke:'var(--ink2)','stroke-width':1.5,'stroke-dasharray':'6 4'}),el('text',{x:X(L3T),y:t-8,'text-anchor':'middle'},'Target '+pct(L3T)));
+  L3.forEach((r,i)=>{const y=t+i*rh+(nar?34:rh/2),slip=r[2]-r[3]>=.1;s.append(el('text',{class:'cat',x:nar?x0-6:lw-6,y:nar?y-14:y+5,'text-anchor':nar?'start':'end'},r[0]),el('line',{x1:X(Math.min(...r.slice(1))),x2:X(Math.max(...r.slice(1))),y1:y,y2:y,stroke:'var(--line)','stroke-width':3}));
+    [1,2,3].forEach(k=>s.append(el('circle',{cx:X(r[k]),cy:y,r:k==3?7:5.5,fill:`var(--o${k})`,stroke:'var(--card)','stroke-width':2})));
+    s.append(el('text',{class:'val',x:x1+14,y:y+5},pct(r[3])));if(slip){s.append(el('path',{d:nar?`M${x1+45},${y-3}h8l-4,7z`:`M${x1+52},${y-4}h10l-5,8z`,fill:'var(--crit)'}));if(!nar)s.append(el('text',{x:x1+66,y:y+5},'Fading'))}
+    const hit=el('rect',{class:'hit',x:0,y:y-(nar?30:rh/2),width:w,height:rh});tip(hit,r[0]+(slip?' (fading)':''),[[pct(r[1]),'before','var(--o1)'],[pct(r[2]),'day 30','var(--o2)'],[pct(r[3]),'day 60','var(--o3)']]);s.append(hit)});
+  legend($('c5'),[['Before','var(--o1)','dot'],['Day 30','var(--o2)','dot'],['Day 60 (number shown)','var(--o3)','dot']])}
+function icon(k){const s=el('svg',{width:20,height:20,viewBox:'0 0 20 20','aria-hidden':'true'}),c={c:'--crit',w:'--warn',g:'--good'}[k];if(k=='g')s.append(el('circle',{cx:10,cy:10,r:9,fill:`var(${c})`}),el('path',{d:'M6 10.5l2.8 2.8L14 7.5',fill:'none',stroke:'#fff','stroke-width':2}));else if(k=='w')s.append(el('path',{d:'M10 2l9 16H1z',fill:`var(${c})`}),el('path',{d:'M10 8v5M10 15v1.6',stroke:'#191919','stroke-width':2}));else s.append(el('circle',{cx:10,cy:10,r:9,fill:`var(${c})`}),el('path',{d:'M10 5v6M10 13v2',stroke:'#fff','stroke-width':2}));return s}
+function table(id,cap,head,rows){const t=$(id);t.replaceChildren();const c=t.createCaption();c.textContent=cap;c.style.cssText='text-align:left;font-weight:600;padding:6px 0';const h=t.createTHead().insertRow();head.forEach(x=>{const e=document.createElement('th');e.scope='col';e.textContent=x;h.append(e)});const b=t.createTBody();rows.forEach(r=>{const w=b.insertRow();r.forEach(x=>w.insertCell().textContent=x)})}
+function draw(){const[a,b]=$('per').value.split('-').map(Number),dep=$('dep').value,rows=DATA.filter(r=>!dep||r.department==dep),k=calc(rows,a,b),by=DEPTS.map(n=>({n,...calc(DATA.filter(r=>r.department==n),a,b)})),who=dep?'in '+dep:'across the resort';
+  $('sub').textContent=`${CFG.property}, months ${a} to ${b} of the training year.`+(CFG.openingMonth?` The resort opens in month ${CFG.openingMonth}.`:'');
+  $('headline').textContent=`At the end of month ${b}, ${pct(k.legal)} of legal training is up to date ${who}. `+(k.ph?`Teams completed ${pct(k.ah/k.ph)} of planned learning hours`:'No learning hours were planned in this period')+(k.pc?` and used ${pct(k.ac/k.pc)} of the planned spend.`:'.');
+  const A=[],low=by.filter(d=>(!dep||d.n==dep)&&d.legal!=null&&d.legal<CFG.legalAlert).sort((x,y)=>x.legal-y.legal),lv=by.filter(d=>(!dep||d.n==dep)&&d.early!=null&&d.early>CFG.leaverTarget&&d.lv>=5).sort((x,y)=>y.early-x.early);
+  if(low[0])A.push(['c',`${low[0].n} is at ${pct(low[0].legal)} for legal training: ${low[0].req-low[0].done} of ${low[0].req} records are missing. Ask the HOD for dates this week.`]);
+  if(lv[0])A.push(['c',`${lv[0].n} lost ${lv[0].lv} of ${lv[0].nh} new hires within 90 days (${pct(lv[0].early)}). Check hiring, first-week support and supervisor coaching before you add training.`]);
+  const hl=by.filter(d=>(!dep||d.n==dep)&&d.ph>=100&&d.ah/d.ph<CFG.hoursAlert).sort((x,y)=>x.ah/x.ph-y.ah/y.ph)[0];if(hl)A.push(['w',`${hl.n} completed ${pct(hl.ah/hl.ph)} of its planned hours. Ask what stops people from being released.`]);
+  if(k.pc&&k.ac/k.pc>CFG.spendAlert)A.push(['w',`Spend is ${pct(k.ac/k.pc-1)} above plan for this period. Check whether a programme moved or the cost rose.`]);
+  if(!A.length)A.push(['g','No alert for this selection. Legal training, early leavers, hours and spend are inside the limits.']);
+  $('att').replaceChildren(...A.slice(0,4).map(([i,t])=>{const l=document.createElement('li'),s=document.createElement('span');s.textContent=t;l.append(icon(i),s);return l}));
+  $('kpis').replaceChildren(...[['Legal training up to date',pct(k.legal),`${num(k.done)} of ${num(k.req)} records. Target ${pct(CFG.legalTarget)}`],['Learning hours per employee',num(k.hpe,1),`Plan ${num(k.phpe,1)}. Average headcount ${num(k.hc)}`],['Training cost per employee',k.cpe==null?'–':mil(k.cpe,2)+' VND',`Plan ${mil(k.pcpe,2)} VND`],['Left within 90 days',k.early==null?'Not known yet':pct(k.early),k.early==null?'90 days have not passed for these hires':`${k.lv} of ${k.nh} new hires. Target below ${pct(CFG.leaverTarget)}`]].map(([l,v,n])=>{const d=document.createElement('div');d.className='card kpi';[['l',l],['v',v],['n',n]].forEach(([c,t])=>{const p=document.createElement('p');p.className=c;p.textContent=t;d.append(p)});return d}));
+  hours(rows,a,b);spend(rows,a,b);const sel=by.filter(d=>!dep||d.n==dep);
+  $('s3').textContent=`Share of required records, end of month ${b}`;bars('c3',[...sel].sort((x,y)=>(x.legal??2)-(y.legal??2)).map(d=>({n:d.n,v:d.legal,tip:[[pct(d.legal),'up to date'],[`${num(d.done)} of ${num(d.req)}`,'records']]})),1,CFG.legalTarget,'Target','Legal training by department','No data');
+  $('s4').textContent='Share of people who joined in this period';const mx=Math.max(.3,...sel.map(d=>d.early||0));bars('c4',[...sel].sort((x,y)=>(y.early??-1)-(x.early??-1)).map(d=>({n:d.n,v:d.early,tip:d.early==null?[['Not known yet','']]:[[pct(d.early),'left within 90 days'],[`${d.lv} of ${d.nh}`,'new hires']]})),mx,CFG.leaverTarget,'Limit','Early leavers by department','Not known yet');
+  l3();
+  table('tb1','By department',['Department','Headcount','Legal training','Hours, actual','Hours, plan','Spend, actual (VND)','Spend, plan (VND)','New hires counted','Left within 90 days'],sel.map(d=>[d.n,num(d.hcEnd),pct(d.legal),num(d.ah),num(d.ph),num(d.ac),num(d.pc),num(d.nh),d.early==null?'–':`${d.lv} (${pct(d.early)})`]));
+  table('tb2','By month',['Month','Hours, actual','Hours, plan','Spend, actual (VND)','Spend, plan (VND)'],months(rows,a,b).map(x=>[x.m,num(x.ah),num(x.ph),num(x.ac),num(x.pc)]))}
+const SAMPLE=$('csv').textContent.trim();
+$('per').onchange=$('dep').onchange=draw;let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(draw,120)});
+$('dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([SAMPLE+'\n'],{type:'text/csv'}));a.download='training_data.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e3)};
+$('up').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const t=await f.text();parse(t);CFG.property='Your property';CFG.openingMonth=0;load(t);$('msg').textContent=`Loaded ${f.name}: ${DATA.length} rows, ${DEPTS.length} departments.`;$('dummy').hidden=true;$('l3').hidden=true;$('rs').hidden=false}catch(x){$('msg').textContent='The file was not loaded. '+x.message}e.target.value=''};
+$('rs').onclick=()=>{CFG.property='Azure Cove Resort';CFG.openingMonth=5;$('dummy').hidden=false;$('l3').hidden=false;$('rs').hidden=true;$('msg').textContent='';load(SAMPLE)};
+load(SAMPLE);
+</script></body></html>
